@@ -156,6 +156,7 @@
     <section class="count-wrap">
       <div class="label">Today's total</div>
       <div class="count" id="count">0</div>
+      <div class="date" id="lengthTotal">Total length: 0 in</div>
       <div class="date" id="todayLabel"></div>
     </section>
 
@@ -180,6 +181,9 @@
     const addBtn = document.getElementById('addBtn');
     const removeBtn = document.getElementById('removeBtn');
     const resetBtn = document.getElementById('resetBtn');
+    const lengthTotalEl = document.getElementById('lengthTotal');
+
+    const HOTDOG_LENGTH_INCHES = 6; // average hot dog length
 
     const STORAGE_KEY = 'hotdog-tracker-data';
 
@@ -217,6 +221,11 @@
 
       countEl.textContent = todayCount;
       todayLabelEl.textContent = formatDate(todayKey);
+
+      // calculate total length across all days
+      const totalHotdogs = Object.values(data).reduce((sum, val) => sum + val, 0);
+      const totalLength = totalHotdogs * HOTDOG_LENGTH_INCHES;
+      lengthTotalEl.textContent = `Total length: ${totalLength} in`;
 
       const sortedEntries = Object.entries(data)
         .sort((a, b) => b[0].localeCompare(a[0]))
